@@ -1,46 +1,35 @@
-<!-- resources/views/bookings/create.blade.php -->
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Form Booking</title>
-</head>
-<body>
-    <h1>Form Booking</h1>
+<form action="{{ route('bookings.store') }}" method="POST">
+    @csrf
 
-    @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
+    <div class="form-group">
+        <label>Nama Pemesan</label>
+        <input type="text" name="nama_pemesan" class="form-control" required>
+    </div>
 
-    @if ($errors->any())
-        <ul style="color:red;">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+    <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="text" name="nomor_hp" class="form-control" required>
+    </div>
 
-    <form action="{{ route('bookings.store') }}" method="POST">
-        @csrf
+    <div class="form-group">
+        <label>Pilih Ruangan</label>
+        <select name="room_id" class="form-control" required>
+        <option value="">-- Pilih Ruangan --</option>
+        @foreach($rooms as $room)
+            <option value="{{ $room->id }}">{{ $room->name }}</option>
+        @endforeach
+    </select>
+    </div>
 
-        <label>Nama Pemesan:</label><br>
-        <input type="text" name="nama_pemesan"><br><br>
+    <div class="form-group">
+        <label>Tanggal Mulai</label>
+        <input type="date" name="tanggal_mulai" class="form-control" required>
+    </div>
 
-        <label>Nomor HP:</label><br>
-        <input type="text" name="nomor_hp"><br><br>
+    <div class="form-group">
+        <label>Tanggal Selesai</label>
+        <input type="date" name="tanggal_selesai" class="form-control" required>
+    </div>
 
-        <label>Nama Ruangan:</label><br>
-        <input type="text" name="nama_ruangan"><br><br>
-
-        <label>Tanggal Mulai:</label><br>
-        <input type="date" name="tanggal_mulai"><br><br>
-
-        <label>Tanggal Selesai:</label><br>
-        <input type="date" name="tanggal_selesai"><br><br>
-
-        <button type="submit">Kirim</button>
-    </form>
-
-    <br>
-    <a href="{{ route('bookings.index') }}">Lihat Daftar Booking</a>
-</body>
-</html>
+    <button type="submit" class="btn btn-primary">Simpan</button>
+</form>

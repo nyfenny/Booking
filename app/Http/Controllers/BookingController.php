@@ -22,8 +22,10 @@ class BookingController extends Controller
      */
     public function create()
     {
-        return view('bookings.create');
+        $rooms = \App\Models\Room::all();   // ambil semua room
+        return view('bookings.create', compact('rooms'));
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -33,15 +35,23 @@ class BookingController extends Controller
         $request->validate([
             'nama_pemesan' => 'required',
             'nomor_hp' => 'required',
-            'nama_ruangan' => 'required',
+            'room_id' => 'required|exists:rooms,id',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
         ]);
 
-        Booking::create($request->all());
+        Booking::create([
+            'nama_pemesan'    => $request->nama_pemesan,
+            'nomor_hp'        => $request->nomor_hp,
+            'room_id'         => $request->room_id,
+            'tanggal_mulai'   => $request->tanggal_mulai,
+            'tanggal_selesai' => $request->tanggal_selesai,
+            'user_id'         => auth()->id(),
+        ]);
 
-        return redirect()->back()->with('success', 'Booking berhasil disimpan!');
+        return redirect()->route('bookings.index')->with('success', 'Booking berhasil disimpan!');
     }
+
 
     /**
      * Display the specified resource.
@@ -56,7 +66,9 @@ class BookingController extends Controller
      */
     public function edit(Booking $booking)
     {
-        return view('bookings.edit', compact('booking'));
+        $users = \App\Models\User::all();
+        $rooms = \App\Models\Room::all();
+        return view('bookings.edit', compact('booking', 'users', 'rooms'));
     }
 
     /**
@@ -65,12 +77,12 @@ class BookingController extends Controller
     public function update(Request $request, Booking $booking)
     {
         $request->validate([
-            'nama_pemesan' => 'required',
-            'nomor_hp' => 'required',
-            'nama_ruangan' => 'required',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
-        ]);
+        'nama_pemesan' => 'required',
+        'nomor_hp' => 'required',
+        'room_id' => 'required|exists:rooms,id',
+        'tanggal_mulai' => 'required|date',
+        'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
+    ]);
 
         $booking->update($request->all());
 

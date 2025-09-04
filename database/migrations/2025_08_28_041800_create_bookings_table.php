@@ -13,15 +13,21 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
+
+            // relasi ke users
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
+            // relasi ke rooms
+            $table->foreignId('room_id')->constrained()->onDelete('cascade');
+
             $table->string('nama_pemesan');
             $table->string('nomor_hp');
-            $table->string('nama_ruangan');
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
+
             $table->timestamps();
         });
     }
-
 
     /**
      * Reverse the migrations.
